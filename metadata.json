@@ -1,0 +1,6 @@
+{
+  "name": "The Museum of Us",
+  "description": "Create and share a personalized interactive 3D love museum with 10 framed photos, custom wishes, a rose-giving cutscene, a candlelit finale room, and a keepsake love letter that stays live for 7 days.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

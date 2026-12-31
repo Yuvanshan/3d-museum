@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-wine-950: #1b0c12;
+  --color-wine-900: #2e0f1c;
+  --color-wine-800: #4a1227;
+  --color-wine-700: #651c37;
+  --color-wine-600: #7f2947;
+
+  --color-gold-500: #c5a059;
+  --color-gold-400: #d6b676;
+  --color-gold-300: #e5cea0;
+
+  --color-cream-50: #fbf9f5;
+  --color-cream-100: #f5efe4;
+  --color-cream-200: #e8decb;
+
+  --color-ink-900: #1e1618;
+  --color-ink-700: #3d2e33;
+  --color-ink-500: #6e5a60;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle custom scrollbars for creator studio & letter */
+.museum-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.museum-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.museum-scroll::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.35);
+  border-radius: 3px;
+}
+.museum-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 160, 89, 0.55);
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), -140px) scale(1.25);
+  }
+}
+
+.animate-heart-float {
+  animation: heartFloat 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes paperReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-paper-reveal {
+  animation: paperReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

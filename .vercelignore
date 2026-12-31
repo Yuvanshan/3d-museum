@@ -1,0 +1,11 @@
+# Exclude raw source uploads (100+ MB) and local runtime artifacts from Vercel deployments
+public/assets/aistudio
+data
+dist
+node_modules
+.aistudio
+.git
+.env
+.env.*
+!.env.example
+*.log
